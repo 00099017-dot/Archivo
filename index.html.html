@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Alex 💜</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #4b0082, #8a2be2, #da70d6);
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 40px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #d8b4ff; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #ffccff; }
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      margin: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #d8b4ff;
+      color: #4b0082;
+      font-weight: bold;
+      box-shadow: 0 0 15px #fff;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #fff;
+    }
+
+    /* 🔥 FIX AQUÍ */
+    #noBtn {
+      background-color: #ffffff;
+      color: #8a2be2;
+      position: fixed;
+    }
+
+    .celebration {
+      position: absolute;
+      font-size: 3rem;
+      animation: pop 1s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Alexandra Minero, would u be my Valentines? 💜</h1>
+
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😢</button>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // Posición inicial del botón NO
+    noBtn.style.top = "60%";
+    noBtn.style.left = "55%";
+
+    // 🔥 Ahora sí huye por toda la pantalla
+    noBtn.addEventListener("mouseover", function() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", function() {
+
+      const message = document.createElement("div");
+      message.classList.add("celebration");
+      message.innerHTML = "She said YES 💜✨";
+      message.style.top = "65%";
+      message.style.left = "50%";
+      message.style.transform = "translate(-50%, -50%)";
+      document.body.appendChild(message);
+
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💜";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.style.fontSize = (Math.random() * 30 + 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 3000);
+      }
+
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
